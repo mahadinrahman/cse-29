@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import "../styles/animations.css";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply min-h-screen bg-gradient-to-br from-slate-50 via-white to-brand-50 text-slate-900 antialiased dark:from-slate-950 dark:via-slate-900 dark:to-brand-950 dark:text-slate-100;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply border border-white/20 bg-white/10 backdrop-blur-md;
+  }
+
+  .page-transition {
+    @apply animate-fade-in;
+  }
+}
