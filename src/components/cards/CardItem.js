@@ -45,7 +45,6 @@ export default function CardItem({ card }) {
 
       <div className="relative flex flex-col items-center text-center">
         
-       
         <div className="relative aspect-[2/3] w-48 overflow-hidden rounded-xl border-2 border-white shadow-soft ring-2 ring-brand-500/10 transition-transform duration-500 group-hover:scale-102 dark:border-slate-800">
           <Image
             src={card.imageUrl || "/placeholder.jpg"}
@@ -54,6 +53,7 @@ export default function CardItem({ card }) {
             className="object-cover"
             sizes="(max-width: 768px) 192px, 192px"
             priority={false}
+            unoptimized // <--- এই লাইনটি এখানে যোগ করা হয়েছে
           />
         </div>
 

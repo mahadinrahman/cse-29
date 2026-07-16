@@ -1,5 +1,11 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  experimental: {
+    serverActions: {
+      bodySizeLimit: "10mb",
+    },
+  },
+
   images: {
     remotePatterns: [
       {
@@ -8,7 +14,7 @@ const nextConfig = {
       },
       {
         protocol: "https",
-        hostname: "**.ibb.co",
+        hostname: "*.ibb.co",
       },
     ],
   },
