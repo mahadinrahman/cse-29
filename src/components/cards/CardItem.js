@@ -86,6 +86,15 @@ export default function CardItem({ card }) {
               {card.phoneNumber}
             </a>
           </p>
+          <p className="flex items-center gap-2">
+            <Mail className="h-4 w-4 shrink-0 text-brand-500" />
+            <a
+              href={`mailto:${card.email}`}
+              className="transition-colors hover:text-brand-600"
+            >
+              {card.email}
+            </a>
+          </p>
         </div>
 
         <div className="mt-5 flex items-center gap-3">
