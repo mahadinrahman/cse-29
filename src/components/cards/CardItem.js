@@ -53,7 +53,7 @@ export default function CardItem({ card }) {
             className="object-cover"
             sizes="(max-width: 768px) 192px, 192px"
             priority={false}
-            unoptimized // <--- এই লাইনটি এখানে যোগ করা হয়েছে
+            unoptimized 
           />
         </div>
 

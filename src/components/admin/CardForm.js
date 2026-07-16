@@ -29,6 +29,58 @@ const formSchema = z.object({
   email: z.string().optional(),
 });
 
+const compressImage = (file, maxWidth = 1000, maxHeight = 1000, quality = 0.85) => {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.readAsDataURL(file);
+    reader.onload = (event) => {
+      const img = new window.Image();
+      img.src = event.target.result;
+      img.onload = () => {
+        const canvas = document.createElement("canvas");
+        let width = img.width;
+        let height = img.height;
+
+        if (width > height) {
+          if (width > maxWidth) {
+            height = Math.round((height * maxWidth) / width);
+            width = maxWidth;
+          }
+        } else {
+          if (height > maxHeight) {
+            width = Math.round((width * maxHeight) / height);
+            height = maxHeight;
+          }
+        }
+
+        canvas.width = width;
+        canvas.height = height;
+
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, width, height);
+
+        canvas.toBlob(
+          (blob) => {
+            if (!blob) {
+              reject(new Error("Canvas to Blob conversion failed"));
+              return;
+            }
+            const compressedFile = new File([blob], file.name.substring(0, file.name.lastIndexOf('.')) + ".jpg", {
+              type: "image/jpeg",
+              lastModified: Date.now(),
+            });
+            resolve(compressedFile);
+          },
+          "image/jpeg",
+          quality
+        );
+      };
+      img.onerror = (err) => reject(err);
+    };
+    reader.onerror = (err) => reject(err);
+  });
+};
+
 export default function CardForm({ card = null, mode = "create" }) {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
@@ -105,7 +157,16 @@ export default function CardForm({ card = null, mode = "create" }) {
     formData.append("email", data.email || "");
 
     if (selectedFile) {
-      formData.append("image", selectedFile);
+      let fileToUpload = selectedFile;
+      // Compress if it is an image and is larger than 200KB or to optimize overall upload speed
+      if (selectedFile.type.startsWith("image/") && selectedFile.size > 200 * 1024) {
+        try {
+          fileToUpload = await compressImage(selectedFile, 1000, 1000, 0.85);
+        } catch (err) {
+          console.error("Failed to compress image, using original file:", err);
+        }
+      }
+      formData.append("image", fileToUpload);
     }
 
     if (mode === "edit") {
